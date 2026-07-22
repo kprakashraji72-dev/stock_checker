@@ -1,0 +1,28 @@
+with open("restock_report.csv", "w", newline="") as file:
+
+    writer = csv.writer(file)
+
+    writer.writerow([
+        "Item",
+        "Current",
+        "Threshold",
+        "Priority",
+        "Reorder Qty"
+    ])
+
+    for item in restock_list:
+
+        quantity = int(item["current_quantity"])
+        threshold = int(item["reorder_threshold"])
+
+        priority = "Critical" if quantity < threshold * 0.25 else "Low"
+
+        reorder = (threshold * 2) - quantity
+
+        writer.writerow([
+            item["item_name"],
+            quantity,
+            threshold,
+            priority,
+            reorder
+        ])
